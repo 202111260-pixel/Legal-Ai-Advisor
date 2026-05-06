@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Color tokens (OKLCH, warm tinted neutrals) ── */
+  --color-ink-950: oklch(0.13 0.018 60);
+  --color-ink-900: oklch(0.16 0.020 62);
+  --color-ink-850: oklch(0.19 0.022 64);
+  --color-ink-800: oklch(0.23 0.024 66);
+  --color-ink-700: oklch(0.32 0.022 68);
+  --color-ink-600: oklch(0.45 0.018 70);
+  --color-ink-500: oklch(0.58 0.014 72);
+  --color-ink-300: oklch(0.78 0.010 75);
+  --color-ink-100: oklch(0.94 0.008 78);
+  --color-ink-50:  oklch(0.97 0.006 80);
+
+  /* committed accent — warm ember */
+  --color-ember-300: oklch(0.86 0.10 60);
+  --color-ember-400: oklch(0.79 0.15 58);
+  --color-ember-500: oklch(0.72 0.18 55);
+  --color-ember-600: oklch(0.62 0.18 45);
+  --color-ember-700: oklch(0.50 0.18 38);
+
+  /* deep oxblood — legal seals */
+  --color-seal-500: oklch(0.45 0.18 28);
+  --color-seal-700: oklch(0.32 0.14 28);
+
+  /* parchment — case file cards */
+  --color-paper-50:  oklch(0.97 0.018 82);
+  --color-paper-100: oklch(0.94 0.022 80);
+  --color-paper-200: oklch(0.89 0.028 78);
+  --color-paper-300: oklch(0.82 0.032 76);
+  --color-paper-700: oklch(0.32 0.020 60);
+  --color-paper-900: oklch(0.18 0.018 58);
+
+  /* ── Typography ── */
+  --font-display:    "Fraunces", "Amiri", serif;
+  --font-display-ar: "Amiri", "Fraunces", serif;
+  --font-sans:       "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans-ar:    "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono:       "IBM Plex Mono", ui-monospace, monospace;
+
+  /* ── Easing — no bounce, no elastic ── */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-paper: 0 1px 0 oklch(0 0 0 / 0.04), 0 18px 36px -16px oklch(0 0 0 / 0.45),
+    0 4px 10px -4px oklch(0 0 0 / 0.30);
+}
+
+/* ── Base ── */
+:root {
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Light theme — paper-cream with deep ink (HIGH CONTRAST) ── */
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* invert ink lightness, preserve role — pushed darker for legibility */
+  --color-ink-950: oklch(0.99 0.008 82);
+  --color-ink-900: oklch(0.972 0.010 82);
+  --color-ink-850: oklch(0.945 0.014 80);
+  --color-ink-800: oklch(0.880 0.020 78);
+  --color-ink-700: oklch(0.760 0.022 76);
+  --color-ink-600: oklch(0.470 0.024 70); /* ↓ from 0.62 */
+  --color-ink-500: oklch(0.360 0.022 68); /* ↓ from 0.50 */
+  --color-ink-300: oklch(0.215 0.022 62); /* ↓ from 0.33 */
+  --color-ink-100: oklch(0.130 0.020 60); /* ↓ from 0.18 */
+  --color-ink-50:  oklch(0.090 0.022 58);
+
+  /* deepen ember significantly so opacity-modified labels stay legible */
+  --color-ember-300: oklch(0.62 0.16 40); /* ↓ from 0.78 */
+  --color-ember-400: oklch(0.52 0.18 36); /* ↓ from 0.66 */
+  --color-ember-500: oklch(0.44 0.18 32); /* ↓ from 0.58 */
+  --color-ember-600: oklch(0.38 0.17 30); /* ↓ from 0.50 */
+  --color-ember-700: oklch(0.30 0.15 28); /* ↓ from 0.40 */
+
+  /* deepen seal as well */
+  --color-seal-500: oklch(0.36 0.20 28);
+  --color-seal-700: oklch(0.26 0.16 28);
+
+  /* parchment becomes kraft so specimens still read as a contrasting card */
+  --color-paper-50:  oklch(0.30 0.030 58);
+  --color-paper-100: oklch(0.34 0.030 58);
+  --color-paper-200: oklch(0.40 0.030 58);
+
+  --shadow-paper: 0 1px 0 oklch(0 0 0 / 0.07),
+    0 18px 36px -16px oklch(0 0 0 / 0.22),
+    0 4px 10px -4px oklch(0 0 0 / 0.14);
+}
+
+/* ── Light-theme legibility floor ──────────────────────────────────────
+ * Tailwind generates `color-mix` for `text-ember-500/55` etc. On a cream
+ * background that math produces near-invisible peach. We override the
+ * lowest-opacity ember labels to keep them readable for users with
+ * low-vision (and for printed PDFs).
+ */
+:root[data-theme="light"] .text-ember-500\/45,
+:root[data-theme="light"] .text-ember-500\/55,
+:root[data-theme="light"] .text-ember-500\/65,
+:root[data-theme="light"] .text-ember-500\/40,
+:root[data-theme="light"] .text-ember-500\/50,
+:root[data-theme="light"] .text-ember-500\/60,
+:root[data-theme="light"] .text-ember-500\/70,
+:root[data-theme="light"] .text-ember-400\/45,
+:root[data-theme="light"] .text-ember-400\/55,
+:root[data-theme="light"] .text-ember-400\/65,
+:root[data-theme="light"] .text-ember-300\/45,
+:root[data-theme="light"] .text-ember-300\/55,
+:root[data-theme="light"] .text-ember-300\/65 {
+  color: var(--color-ember-700) !important;
+}
+:root[data-theme="light"] .text-ember-500\/30,
+:root[data-theme="light"] .text-ember-500\/35,
+:root[data-theme="light"] .text-ember-500\/25,
+:root[data-theme="light"] .text-ember-500\/20,
+:root[data-theme="light"] .text-ember-500\/15 {
+  color: var(--color-ember-600) !important;
+  opacity: 0.78;
+}
+
+/* hairline borders need to actually show on cream */
+:root[data-theme="light"] .border-ember-500\/15,
+:root[data-theme="light"] .border-ember-500\/10,
+:root[data-theme="light"] .border-ember-500\/20,
+:root[data-theme="light"] .border-ember-500\/8 {
+  border-color: var(--color-ember-700) !important;
+  border-color: color-mix(in oklch, var(--color-ember-700) 35%, transparent) !important;
+}
+
+/* RTL micro-adjustments */
+:root[dir="rtl"] {
+  --font-display: "Amiri", "Fraunces", serif;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "ss02", "kern", "cv02", "cv03";
+  background: var(--color-ink-900);
+  color: var(--color-ink-100);
+  overflow-x: hidden;
+  transition: background-color 0.4s var(--ease-out-quart), color 0.4s var(--ease-out-quart);
+}
+
+:root[lang="ar"] body {
+  font-family: var(--font-sans-ar);
+}
+
+::selection {
+  background: var(--color-ember-500);
+  color: var(--color-ink-950);
+}
+
+/* ── Print contrast — force deep ink everywhere ──────────────────────── */
+@media print {
+  :root, :root[data-theme="light"] {
+    --color-ink-100: #0a0a08;
+    --color-ink-300: #1a1a16;
+    --color-ink-500: #2a2a24;
+    --color-ink-600: #3a3a30;
+    --color-ember-500: #6e2a14;
+    --color-ember-600: #5a2010;
+    --color-ember-700: #481810;
+    --color-seal-500: #4a1410;
+    --color-seal-700: #3a1010;
+  }
+  /* opacity-modified labels become opaque on paper */
+  [class*="text-ember"], [class*="text-seal"], [class*="text-ink"] {
+    opacity: 1 !important;
+  }
+  /* eliminate faint hairlines that vanish on print */
+  [class*="border-ink-900/1"], [class*="border-ember-500/1"], [class*="border-ember-500/2"] {
+    border-color: #2a2a24 !important;
+  }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink-900); }
+::-webkit-scrollbar-thumb { background: var(--color-ink-700); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ember-700); }
+
+/* paper-grain in light mode — invert grain to be lighter on kraft */
+:root[data-theme="light"] .paper-grain {
+  background-image:
+    radial-gradient(circle at 20% 30%, oklch(0.98 0.01 82 / 0.10) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, oklch(0.98 0.01 82 / 0.08) 0 1px, transparent 2px),
+    radial-gradient(circle at 40% 80%, oklch(0.98 0.01 82 / 0.08) 0 1px, transparent 2px);
+}
+
+/* ── Display refinements ── */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.022em;
+}
+.font-display-ar {
+  font-family: var(--font-display-ar);
+  letter-spacing: -0.005em;
+}
+
+.smallcaps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+}
+
+/* paper grain */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 20% 30%, oklch(0.18 0.02 60 / 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, oklch(0.20 0.02 60 / 0.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 40% 80%, oklch(0.22 0.02 60 / 0.5) 0 1px, transparent 2px);
+  background-size: 240px 240px, 320px 320px, 180px 180px;
+}
+
+.parchment-grain {
+  background-image:
+    radial-gradient(circle at 30% 20%, oklch(0.32 0.02 60 / 0.10) 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 70%, oklch(0.32 0.02 60 / 0.08) 0 1px, transparent 2px);
+  background-size: 220px 220px, 300px 300px;
+}
+
+.hairline { border-color: oklch(0.32 0.02 60 / 0.4); }
+
+/* terminal caret */
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret::after {
+  content: "▍";
+  display: inline-block;
+  margin-inline-start: 2px;
+  color: var(--color-ember-400);
+  animation: caretBlink 1.05s steps(1) infinite;
+}
+
+/* legal seal */
+.seal {
+  background:
+    radial-gradient(circle at 50% 45%, oklch(0.55 0.20 30 / 0.18) 0 30%, transparent 60%),
+    conic-gradient(from 0deg, oklch(0.45 0.18 28), oklch(0.55 0.20 30), oklch(0.45 0.18 28));
+  -webkit-mask: radial-gradient(circle, transparent 38%, black 38.5%, black 49%, transparent 49.5%);
+          mask: radial-gradient(circle, transparent 38%, black 38.5%, black 49%, transparent 49.5%);
+}
+
+/* evidence tape */
+.tape {
+  background: repeating-linear-gradient(
+    -45deg,
+    oklch(0.72 0.18 55 / 0.85) 0 14px,
+    oklch(0.62 0.18 45 / 0.85) 14px 28px
+  );
+}
+
+/* honest grain */
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* focus ring */
+:where(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ember-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* corner ticks */
+.tick-frame { position: relative; }
+.tick-frame::before,
+.tick-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--color-ember-500);
+}
+.tick-frame::before {
+  top: -1px;
+  inset-inline-start: -1px;
+  border-inline-end: 0;
+  border-bottom: 0;
+}
+.tick-frame::after {
+  bottom: -1px;
+  inset-inline-end: -1px;
+  border-inline-start: 0;
+  border-top: 0;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+input, textarea, select { font-size: 16px; }
+
+/* ── Editorial drop-cap ── */
+.lede::first-letter {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 4.2em;
+  float: left;
+  line-height: 0.9;
+  margin: 0.05em 0.12em 0 0;
+  color: var(--color-ember-400);
+}
+
+/* refined animated underline */
+.link-rule {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-out-expo), color 0.2s ease;
+}
+.link-rule:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+/* warm button micro-motion */
+.btn-warm {
+  transition: transform 0.4s var(--ease-out-quart), background-color 0.2s ease;
+}
+.btn-warm:hover { transform: translateY(-1px); }
+.btn-warm:active { transform: translateY(0); }
+
+/* subtle mark glow on hover */
+.mark-glow:hover {
+  box-shadow: 0 0 0 1px oklch(0.72 0.18 55 / 0.5),
+    0 0 24px -2px oklch(0.72 0.18 55 / 0.4);
+}
+
+/* ── Forensic imagery layer ── */
+
+/* duotone — pulls any photograph into the ember/ink palette */
+.duotone-ember {
+  filter: grayscale(100%) contrast(1.05) brightness(0.92);
+  position: relative;
+}
+.duotone-ember::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      135deg,
+      oklch(0.18 0.020 60 / 0.78) 0%,
+      oklch(0.62 0.18 45 / 0.55) 100%
+    );
+  mix-blend-mode: color;
+  pointer-events: none;
+}
+.duotone-ember::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      180deg,
+      transparent 55%,
+      oklch(0.13 0.018 60 / 0.55) 100%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* corkboard backdrop — warm woven cork */
+.cork {
+  background:
+    radial-gradient(circle at 22% 28%, oklch(0.30 0.05 55 / 0.6) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 78% 64%, oklch(0.32 0.06 50 / 0.55) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 48% 86%, oklch(0.28 0.04 58 / 0.55) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 12% 78%, oklch(0.34 0.06 48 / 0.5) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 30% 20%, oklch(0.36 0.06 55 / 0.55), transparent 60%),
+    linear-gradient(135deg, oklch(0.26 0.05 56) 0%, oklch(0.21 0.04 58) 60%, oklch(0.18 0.03 60) 100%);
+  background-size: 13px 13px, 19px 19px, 11px 11px, 17px 17px, 100% 100%, 100% 100%;
+}
+
+/* polaroid — pinned photo card */
+.polaroid {
+  background: oklch(0.96 0.012 80);
+  padding: 10px 10px 36px;
+  box-shadow:
+    0 1px 0 oklch(0 0 0 / 0.06),
+    0 14px 30px -8px oklch(0 0 0 / 0.55),
+    0 28px 60px -16px oklch(0 0 0 / 0.4);
+  position: relative;
+}
+.polaroid figcaption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 9px;
+  font-family: "Caveat", "Amiri", cursive;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: oklch(0.30 0.04 50);
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* push-pin — small SVG pin via ::before */
+.pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, oklch(0.92 0.04 30) 0 12%, transparent 14%),
+    radial-gradient(circle at 50% 50%, oklch(0.55 0.20 28) 0 45%, oklch(0.42 0.18 28) 46% 100%);
+  box-shadow:
+    0 1px 0 oklch(0 0 0 / 0.4),
+    0 6px 10px -2px oklch(0 0 0 / 0.5);
+  z-index: 4;
+}
+.pin-amber {
+  background:
+    radial-gradient(circle at 35% 35%, oklch(0.96 0.05 80) 0 12%, transparent 14%),
+    radial-gradient(circle at 50% 50%, oklch(0.78 0.16 70) 0 45%, oklch(0.62 0.16 60) 46% 100%);
+}
+.pin-ink {
+  background:
+    radial-gradient(circle at 35% 35%, oklch(0.55 0.05 60) 0 12%, transparent 14%),
+    radial-gradient(circle at 50% 50%, oklch(0.22 0.02 60) 0 45%, oklch(0.13 0.02 60) 46% 100%);
+}
+
+/* redaction bar — blacked-out classified text */
+.redact {
+  display: inline-block;
+  background: oklch(0.10 0.01 60);
+  color: transparent;
+  padding: 0 6px;
+  border-radius: 1px;
+  user-select: none;
+}
+
+/* manila folder edge */
+.manila {
+  background: linear-gradient(180deg, oklch(0.78 0.08 80) 0%, oklch(0.70 0.09 78) 100%);
+  color: oklch(0.22 0.04 60);
+  box-shadow:
+    0 1px 0 oklch(0 0 0 / 0.06),
+    0 12px 24px -10px oklch(0 0 0 / 0.5);
+}
+
+/* handwritten ink for annotations */
+.ink-hand {
+  font-family: "Caveat", "Amiri", cursive;
+  color: oklch(0.45 0.18 28);
+  letter-spacing: 0.5px;
+}
+
